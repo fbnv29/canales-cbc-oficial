@@ -158,15 +158,23 @@
 }
 
 /* Table & Inline Inputs */
+.admin-table-container {
+  overflow-x: auto;
+  margin: 0 -20px;
+  padding: 0 20px;
+  -webkit-overflow-scrolling: touch;
+}
+
 .admin-table {
   width: 100%;
   border-collapse: collapse;
   text-align: left;
+  min-width: 600px; /* Asegura que la tabla no sea ilegible en móviles muy pequeños */
 }
 
 .admin-table th {
   background: #000;
-  padding: 14px 24px;
+  padding: 14px 16px;
   font-size: 0.7rem;
   font-weight: 800;
   color: var(--text-muted);
@@ -176,7 +184,7 @@
 }
 
 .admin-table td {
-  padding: 10px 24px; 
+  padding: 8px 16px; 
   border-bottom: 1px solid var(--color-border-subtle);
   vertical-align: middle;
 }
@@ -220,21 +228,38 @@
 }
 
 @media (max-width: 900px) {
+  .admin-dashboard {
+    padding: 20px 10px;
+  }
+
   .admin-header {
     flex-direction: column;
-    padding: 24px;
-    gap: 32px;
+    padding: 20px;
+    gap: 24px;
+    margin-bottom: 24px;
   }
   
   .stats-rack {
-    gap: 32px;
+    gap: 24px;
     width: 100%;
     justify-content: center;
+  }
+
+  .stat-value {
+    font-size: 1.8rem;
   }
   
   .auth-controls {
     margin: 0;
     padding: 0;
     border: none;
+  }
+
+  .inline-edit-input {
+    font-size: 16px; /* Evita auto-zoom en iOS */
+  }
+
+  .admin-section h3 {
+    padding-left: 10px;
   }
 }

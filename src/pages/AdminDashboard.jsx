@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useChannels } from '../context/ChannelsContext';
 import StatusBadge from '../components/StatusBadge';
+import InlineEditInput from '../components/InlineEditInput';
 import './AdminDashboard.css';
 
 const AdminDashboard = () => {
@@ -27,11 +28,11 @@ const AdminDashboard = () => {
     }
   };
 
-  const handleNameChange = (id, newName) => {
+  const handleSaveName = (id, newName) => {
     updateChannel(id, { name: newName });
   };
 
-  const handleDescriptionChange = (id, newDesc) => {
+  const handleSaveDescription = (id, newDesc) => {
     updateChannel(id, { description: newDesc });
   };
 
@@ -113,20 +114,18 @@ const AdminDashboard = () => {
                       </button>
                     </td>
                     <td>
-                      <input 
-                        type="text"
+                      <InlineEditInput 
                         className="inline-edit-input main-input"
                         value={ch.name}
-                        onChange={(e) => handleNameChange(ch.id, e.target.value)}
+                        onSave={(val) => handleSaveName(ch.id, val)}
                         placeholder="Sin nombre..."
                       />
                     </td>
                     <td>
-                      <input 
-                        type="text"
+                      <InlineEditInput 
                         className="inline-edit-input sub-input"
                         value={ch.description}
-                        onChange={(e) => handleDescriptionChange(ch.id, e.target.value)}
+                        onSave={(val) => handleSaveDescription(ch.id, val)}
                         placeholder="Nota técnica..."
                       />
                     </td>
@@ -159,20 +158,18 @@ const AdminDashboard = () => {
                       </button>
                     </td>
                     <td>
-                      <input 
-                        type="text"
+                      <InlineEditInput 
                         className="inline-edit-input main-input"
                         value={ch.name}
-                        onChange={(e) => handleNameChange(ch.id, e.target.value)}
+                        onSave={(val) => handleSaveName(ch.id, val)}
                         placeholder="Sin nombre..."
                       />
                     </td>
                     <td>
-                      <input 
-                        type="text"
+                      <InlineEditInput 
                         className="inline-edit-input sub-input"
                         value={ch.description}
-                        onChange={(e) => handleDescriptionChange(ch.id, e.target.value)}
+                        onSave={(val) => handleSaveDescription(ch.id, val)}
                         placeholder="Nota técnica..."
                       />
                     </td>
